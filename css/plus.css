@@ -1,0 +1,45 @@
+/* Порция: дополнения интерфейса. Движение отвечает на действия: переключение вкладок, ввод, график. */
+#toolsNav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:4px 2px 10px;scroll-snap-type:x proximity}
+#toolsNav::-webkit-scrollbar{display:none}#toolsNav button{white-space:nowrap;scroll-snap-align:start}
+header .pill{margin-left:8px;padding:7px 13px;font-size:14px}header #profileButton{margin-left:auto}
+.logo{transition:transform .5s cubic-bezier(.3,1.4,.5,1)}.logo:hover{transform:rotate(180deg)}
+#dishPanel,#personal,#journal,#weight,#rations{animation:panelIn .38s cubic-bezier(.2,.8,.2,1) both}
+@keyframes panelIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.item{animation:rowIn .3s ease-out both}@keyframes rowIn{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
+.dayEntry{animation:rowIn .3s ease-out both}
+dialog[open]{animation:dlgIn .26s cubic-bezier(.2,.9,.3,1.1) both}@keyframes dlgIn{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+dialog[open]::backdrop{animation:fadeIn .26s both}@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.seg>div{transition:flex-grow .5s ease}
+.normBox{margin:16px 0 4px;display:grid;grid-template-columns:1fr 1fr;gap:10px}.normBox label{font-size:14px;font-weight:600}
+.normBox input,.normBox select{width:100%;margin-top:6px;padding:10px;border-radius:10px;font:inherit;color:var(--ink);background:#19191d;border:1px solid #56515d}
+.pbar{grid-column:1/-1;height:12px;border-radius:12px;background:#19191d;box-shadow:inset 0 2px 4px #0008;overflow:hidden}
+.pbar i{display:block;height:100%;width:0;border-radius:12px;background:linear-gradient(90deg,#a8cf87,var(--lime));transition:width .6s cubic-bezier(.2,.8,.2,1),background .3s}
+.pbar i.over{background:linear-gradient(90deg,#f2c873,#e69c82)}.normBox .note{grid-column:1/-1;margin:0}
+.rGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:22px;margin:24px 0}
+.ration{animation:panelIn .45s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*90ms)}
+.ration .head{flex-wrap:wrap}.ration .head .count{font-size:13px}.ration .dayEntry b{color:var(--lime);white-space:nowrap}
+.wsvg{width:100%;height:auto;overflow:visible}.wsvg .ax{stroke:#56505e}.wsvg text{fill:var(--muted);font-size:11px}
+.wsvg .plan{fill:none;stroke:#e69c82;stroke-width:2;stroke-dasharray:6 5}.wsvg .fact{fill:none;stroke:var(--lime);stroke-width:3;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1s ease-out .1s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}.wsvg circle{fill:var(--lime);stroke:#25242c;stroke-width:2;animation:fadeIn .4s .9s both}
+.legend{font-size:13px;color:var(--muted)}.legend i{display:inline-block;width:14px;height:4px;border-radius:3px;margin:0 6px 2px 10px}.l1{background:var(--lime)}.l2{background:#e69c82}
+.searchList button{transition:background .15s,transform .15s}.searchList button:hover{transform:translateX(3px)}
+@media(max-width:560px){.normBox{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}}
+#web{margin-left:6px}#webList{margin-top:4px}#webNote{margin:6px 0}
+/* ---- Баннеры, калькуляторы, подборки, справка ---- */
+.strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 14px;margin:6px 0 10px;scrollbar-width:none}.strip::-webkit-scrollbar{display:none}
+.strip article{flex:0 0 min(240px,70%);scroll-snap-align:start;position:relative;overflow:hidden;border-radius:20px;padding:18px 18px 16px;min-height:132px;color:#fff;background:linear-gradient(135deg,var(--a),var(--b));box-shadow:0 10px 26px #0006;transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.strip article:hover{transform:translateY(-4px) rotate(-.4deg)}.strip article::after{content:"";position:absolute;inset:auto -30px -40px auto;width:130px;height:130px;border-radius:50%;background:#fff2}
+.strip span{position:absolute;right:14px;top:8px;font-size:52px;filter:drop-shadow(0 6px 8px #0005);animation:bob 4.5s ease-in-out infinite}.strip article:nth-child(even) span{animation-delay:-2s}
+@keyframes bob{50%{transform:translateY(-7px) rotate(5deg)}}.strip h3{margin:46px 0 4px;font-size:21px}.strip p{margin:0;font-size:14px;opacity:.92;max-width:75%}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}.pills .pill{transition:background .2s,color .2s,transform .15s}.pills .pill[aria-pressed=true]{background:var(--lime);color:#1b2a13;transform:translateY(-1px)}
+.hform{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.hform label{font-size:14px;font-weight:600}
+.hform input,.hform select{width:100%;margin-top:6px;padding:11px;border-radius:10px;font:inherit;color:var(--ink);background:#19191d;border:1px solid #56515d;transition:border-color .2s,box-shadow .2s}
+.hform input:focus,.hform select:focus{outline:0;border-color:var(--lime);box-shadow:0 0 0 3px #d0f59d33}
+.big{font-size:clamp(30px,8vw,46px);font-weight:800;color:var(--lime);line-height:1.1;margin:6px 0 10px;animation:pop .35s cubic-bezier(.2,1.4,.4,1)}@keyframes pop{from{transform:scale(.94);opacity:.4}}
+.grow{display:grid;grid-template-columns:minmax(110px,1.1fr) 2fr auto;gap:12px;align-items:center}.grow small{grid-column:2/-1;color:var(--muted);font-size:14px}
+.mbar{height:10px;border-radius:10px;background:#19191d;overflow:hidden}.mbar i{display:block;height:100%;border-radius:10px;background:linear-gradient(90deg,#a8cf87,var(--lime));transform-origin:left;animation:grow .7s cubic-bezier(.2,.8,.2,1) both}
+.mbar i.lo{background:#7ccf7a}.mbar i.mid{background:#f2c873}.mbar i.hi{background:#e5795f}@keyframes grow{from{transform:scaleX(0)}}
+dialog#help{max-width:520px;width:calc(100% - 32px);border-radius:22px;border:1px solid #56515d;background:#25242c;color:var(--ink);padding:22px}dialog#help::backdrop{background:#000a;backdrop-filter:blur(3px)}
+.steps{padding-left:20px;line-height:1.5}.steps li{margin:10px 0}
+header .pill{white-space:nowrap;flex:none}.helpBtn{width:40px;height:40px;padding:0!important;border-radius:50%;font-weight:800;margin-left:8px}
